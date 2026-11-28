@@ -69,5 +69,25 @@ metrics have separate readiness flags. A successful scan stores metadata and a k
 fingerprint in a SQLite transaction. History queries never return the predictor's
 feature values or explanations.
 
-The next application phase adds the PhishLens Prism React dashboard against the
-[HTTP API](api.md).
+## Phase 4 Prism frontend
+
+```mermaid
+flowchart LR
+    Nav["Hash navigation and theme"] --> Scan["Scan"]
+    Nav --> History["History"]
+    Nav --> Lab["Model Lab"]
+    Nav --> About["How it works"]
+    Scan --> Client["Typed local API client"]
+    History --> Client
+    Lab --> Client
+    Client --> API["Loopback FastAPI"]
+    API --> Client
+    Client --> Schema["Validated response contracts"]
+    Schema --> Views["Scores, scan metadata, and measured charts"]
+```
+
+The frontend uses React and TypeScript with Vite. Its API client restricts the configured
+origin to loopback and validates incoming JSON. Only scan submission sends the URL.
+The history view filters on supported API fields and searches the current page locally.
+Model Lab plots the held-out reliability bins and reports nullable fields as unavailable.
+See the [frontend guide](frontend.md) and [HTTP API](api.md).

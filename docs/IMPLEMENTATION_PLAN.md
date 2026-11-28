@@ -32,7 +32,14 @@
 - [x] Enforce loopback access, origin restrictions, body limits, local rate limiting, and redacted errors.
 - [x] Verify the backend and existing ML regression suite. Document the API and privacy boundaries.
 
+## Phase 4
+
+- [x] Deliver the responsive Prism visual system, navigation, and light and dark themes.
+- [x] Use the live local API for scans, private history, and measured Model Lab output.
+- [x] Explain the offline feature and calibration sequence, privacy model, and evaluation limits.
+- [x] Verify frontend behavior, browser layouts, and backend regressions.
+
 ## Later phases
 
-Phase 4 builds the Prism React dashboard. Phase 5 validates email as a separate capability.
+Phase 5 validates email analysis as a separate capability after approval.
 Phase 6 delivers and tests the Chrome extension and packaging.

@@ -1,6 +1,6 @@
 # PhishLens
 
-PhishLens is an offline URL phishing-risk research project for educational assessment. Phase 1 trains and compares models on domain-disjoint partitions. Phase 2 adds probability calibration, three risk levels, and per-prediction explanations from the fitted model. Phase 3 serves those predictions through a loopback FastAPI API with private SQLite scan history and held-out metrics.
+PhishLens is an offline URL phishing-risk research project for educational assessment. Phase 1 trains and compares models on domain-disjoint partitions. Phase 2 adds probability calibration, three risk levels, and per-prediction explanations from the fitted model. Phase 3 serves those predictions through a loopback FastAPI API with private SQLite scan history and held-out metrics. Phase 4 adds the Prism web interface for scanning links, browsing history, and exploring measured model performance.
 
 ## Run locally
 
@@ -51,6 +51,28 @@ On first startup, Alembic initializes the SQLite database and the application cr
 HMAC key file under `data/backend/`. Copy `.env.example` to `.env`
 only if you want local overrides. Relative paths use the repository root. See the [API contract](docs/api.md)
 and [security and privacy notes](docs/security.md).
+
+## Start Prism
+
+Run the local API in one terminal. Before starting it, explicitly allow the Vite origin.
+
+```powershell
+$env:PHISHLENS_CORS_ORIGINS='["http://127.0.0.1:5173"]'
+.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 --no-proxy-headers --no-access-log
+```
+
+In a second terminal at the repository root, install the locked Node dependencies and start Vite.
+
+```powershell
+npm.cmd --prefix frontend ci
+npm.cmd --prefix frontend run dev
+```
+
+Open [Prism](http://127.0.0.1:5173). See the [frontend guide](docs/frontend.md) for Node versions, environment settings, all screens, and development checks.
+
+![Prism desktop scanner](docs/screenshots/prism-desktop.png)
+
+[Mobile layout](docs/screenshots/prism-mobile.png) | [Real scan result](docs/screenshots/prism-analysis.png) | [Model Lab](docs/screenshots/prism-model-lab.png)
 
 ## Offline inference
 
