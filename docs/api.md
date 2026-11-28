@@ -1,6 +1,6 @@
 # Local HTTP API
 
-The base URL is `http://127.0.0.1:8000`. The OpenAPI contract is at `GET /openapi.json`. The [local startup instructions](../README.md#start-the-local-api) cover dependencies, artifacts, and Uvicorn settings.
+The base URL is `http://127.0.0.1:8000`. The OpenAPI contract is at `GET /openapi.json`. The [local startup instructions](../README.md#run-locally) cover dependencies, artifacts, and Uvicorn settings.
 
 | Route | Successful result |
 | --- | --- |

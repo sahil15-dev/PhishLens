@@ -24,9 +24,10 @@ Before a new evaluation, verify the licensing, collection consent, anonymization
 
 ## Offline reproduction
 
-From the repository root with trusted dependencies already installed, verify the local FERB CSV and both transfer CSVs against their pinned Zenodo checksums.
+From the repository root with the Python environment installed, acquire the three pinned CSVs from Zenodo or place previously verified copies in `data/email/`. The downloader checks the publisher’s file checksums and records SHA-256. It leaves an existing file in place and checks it before use. Use `--check-data` to verify files offline before training. This workflow uses the FERB and v3 transfer releases only.
 
 ```powershell
+.\.venv\Scripts\python.exe -m scripts.download_email_data
 .\.venv\Scripts\python.exe -m ml.train_email --check-data
 ```
 

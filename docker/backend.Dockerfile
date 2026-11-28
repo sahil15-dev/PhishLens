@@ -21,6 +21,8 @@ project = tomllib.loads(Path("pyproject.toml").read_text())["project"]
 pins = {spec.split("==")[0]: spec for spec in project["dependencies"]}
 if Path("/run/secrets/build_ca").is_file():
     os.environ["PIP_CERT"] = "/run/secrets/build_ca"
+subprocess.run([sys.executable, "-m", "pip", "install", "--no-cache-dir", "pip==26.2.0"],
+               check=True)
 subprocess.run([sys.executable, "-m", "pip", "install", "--no-cache-dir",
                 *(pins[name] for name in sorted(runtime))], check=True)
 PY

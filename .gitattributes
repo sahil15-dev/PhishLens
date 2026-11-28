@@ -1,0 +1,3 @@
+# Prettier expects LF in both JavaScript packages, including on Windows checkouts.
+frontend/** text=auto eol=lf
+extension/** text=auto eol=lf

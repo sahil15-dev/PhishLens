@@ -39,7 +39,7 @@ By default Compose mounts `./ml/artifacts` read-only at `/app/ml/artifacts`. Use
 | `metrics.json` and `phase2/calibration_metrics.json` | URL Model Lab baseline and calibration report. An unavailable baseline returns 503 on URL metrics. An unavailable calibration report leaves calibration empty. |
 | `email/inference.json` and `email/metrics.json` | Experimental email scoring and the separate email report. Each unavailable capability returns 503 on its own endpoint. |
 
-Copy an existing verified set, or generate URL artifacts outside Docker using the [URL dataset, training, and calibration workflow](../README.md#run-locally). The [email model card](email-model.md) documents the trusted FERB inputs, inference hash, and offline reproduction procedure. FERB holdout F1 was 0.9994 and synthetic transfer F1 was 0.6451. Transfer Brier worsened from 0.3542 to 0.4527 after calibration. DIFrauD is excluded. Restart the stack after replacing artifacts so FastAPI reloads the files.
+Copy an existing verified set, or generate URL artifacts outside Docker using the [URL dataset, training, and calibration workflow](../README.md#prepare-the-models). The [email model card](email-model.md) documents the trusted FERB inputs, inference hash, and offline reproduction procedure. FERB holdout F1 was 0.9994 and synthetic transfer F1 was 0.6451. Transfer Brier worsened from 0.3542 to 0.4527 after calibration. DIFrauD is excluded. Restart the stack after replacing artifacts so FastAPI reloads the files.
 
 ## Configuration
 

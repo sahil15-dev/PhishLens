@@ -4,7 +4,7 @@ Prism is the local React interface for the PhishLens FastAPI service. It uses ha
 
 ## Start locally
 
-Install the Python dependencies and generate the model artifacts using the [repository quickstart](../README.md#run-locally). An existing Phase 2 JSON model and both saved metric reports are sufficient to start the application.
+Install the Python dependencies and generate the model artifacts using the [repository quickstart](../README.md#clean-checkout-setup). An existing Phase 2 JSON model and both saved metric reports are sufficient to start the application.
 
 In PowerShell at the repository root, allow the frontend origin and start the API.
 

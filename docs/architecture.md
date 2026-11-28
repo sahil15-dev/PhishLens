@@ -47,7 +47,7 @@ flowchart LR
 The validation roles are domain-disjoint and the bundle is locked before test scoring.
 `ml/inference.py` validates data-only JSON, computes log-odds from fitted
 preprocessing and coefficients, and applies the frozen probability map and thresholds.
-Its structured output supports a future FastAPI adapter, and inference runs without DNS or HTTP requests.
+The FastAPI adapter uses its structured output. Inference runs without DNS or HTTP requests.
 
 ## Phase 3 local backend
 
