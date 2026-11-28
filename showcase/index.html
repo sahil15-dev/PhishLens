@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Explore PhishLens, a local research tool for explainable phishing-risk scores, measured model performance, and private URL scanning."
+    />
+    <meta name="theme-color" content="#101426" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'"
+    />
+    <title>PhishLens — Phishing signals. Explained.</title>
+    <link rel="icon" href="./assets/prism.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-row">
+        <a href="#top" class="brand"
+          ><img src="./assets/prism.svg" width="32" height="32" alt="" />PhishLens</a
+        >
+        <nav aria-label="Showcase navigation">
+          <a href="#product">Product</a>
+          <a href="#method">Method</a>
+          <a href="#research">Research</a>
+        </nav>
+        <a class="header-link" href="https://github.com/sahil15-dev/PhishLens"
+          >GitHub <span aria-hidden="true">↗</span></a
+        >
+      </div>
+    </header>
+    <main id="content" tabindex="-1">
+      <section id="top" class="hero dark">
+        <div class="wrap hero-layout">
+          <div class="hero-copy">
+            <p class="eyebrow"><span></span> Local, explainable AI</p>
+            <h1>PhishLens</h1>
+            <p class="hero-line">
+              Phishing signals.<br class="hero-break" />
+              Explained.
+            </p>
+            <p class="hero-description">
+              A local research tool that estimates phishing risk and shows how the model reached
+              each score.
+            </p>
+            <div class="actions">
+              <a class="button primary" href="https://github.com/sahil15-dev/PhishLens"
+                >Explore on GitHub <span aria-hidden="true">↗</span></a
+              >
+              <a class="button secondary" href="#demo"
+                >See the Demo <span aria-hidden="true">↓</span></a
+              >
+            </div>
+          </div>
+          <figure class="hero-visual">
+            <div class="beam" aria-hidden="true"></div>
+            <div class="hero-prism" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="hero-window">
+              <div class="window-bar">
+                <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span
+                ><span>PhishLens Prism</span>
+              </div>
+              <img
+                src="./assets/prism-desktop.png"
+                alt="The actual Prism dashboard with its light scanner interface, multicolored prism artwork and URL input."
+                width="1440"
+                height="1054"
+                fetchpriority="high"
+              />
+            </div>
+            <figcaption>
+              <a href="#product"
+                ><span aria-hidden="true"></span> Prism dashboard
+                <span aria-hidden="true">↘</span></a
+              >
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="product" class="section product" aria-labelledby="product-title">
+        <div class="wrap">
+          <div class="section-intro">
+            <div>
+              <p class="eyebrow">Product showcase</p>
+              <h2 id="product-title">Explore Prism.</h2>
+            </div>
+            <p>
+              See the scanner, signed explanations, and Model Lab as they appear in the local
+              application.
+            </p>
+          </div>
+          <div class="gallery-controls" aria-label="Screenshot gallery" hidden>
+            <button type="button" aria-pressed="true" data-view="desktop">Light · Desktop</button>
+            <button type="button" aria-pressed="false" data-view="analysis">Scan result</button>
+            <button type="button" aria-pressed="false" data-view="model-lab">Model Lab</button>
+            <button type="button" aria-pressed="false" data-view="dark">Dark mode</button>
+            <button type="button" aria-pressed="false" data-view="mobile">Mobile</button>
+          </div>
+          <div class="gallery-panels">
+            <figure class="gallery-view" data-panel="desktop">
+              <a
+                href="./assets/prism-desktop.png"
+                class="gallery-frame"
+                aria-label="Open the full desktop dashboard screenshot"
+              >
+                <img
+                  src="./assets/prism-desktop.png"
+                  alt="Prism desktop URL scanner in light mode with the analysis workspace and local API status."
+                  width="1440"
+                  height="1054"
+                  loading="lazy"
+                />
+              </a>
+              <figcaption>
+                <strong>Desktop scanner</strong
+                ><span>Light theme <span aria-hidden="true">↗</span></span>
+              </figcaption>
+            </figure>
+            <figure class="gallery-view" data-panel="analysis">
+              <a
+                href="./assets/prism-analysis.png"
+                class="gallery-frame"
+                aria-label="Open the full URL analysis screenshot"
+              >
+                <img
+                  src="./assets/prism-analysis.png"
+                  alt="A real Prism URL scan classified as Suspicious, with a calibrated score of 19.1 and signed feature explanations."
+                  width="1440"
+                  height="1695"
+                  loading="lazy"
+                />
+              </a>
+              <figcaption>
+                <strong>URL analysis</strong
+                ><span>Calibrated score and reasons <span aria-hidden="true">↗</span></span>
+              </figcaption>
+            </figure>
+            <figure class="gallery-view" data-panel="model-lab">
+              <a
+                href="./assets/prism-model-lab.png"
+                class="gallery-frame"
+                aria-label="Open the full Model Lab screenshot"
+              >
+                <img
+                  src="./assets/prism-model-lab.png"
+                  alt="Prism Model Lab with held-out metrics, a confusion matrix and a reliability plot."
+                  width="1440"
+                  height="1386"
+                  loading="lazy"
+                />
+              </a>
+              <figcaption>
+                <strong>Model Lab</strong
+                ><span>Held-out evaluation <span aria-hidden="true">↗</span></span>
+              </figcaption>
+            </figure>
+            <figure class="gallery-view" data-panel="dark">
+              <a
+                href="./assets/prism-dark.png"
+                class="gallery-frame"
+                aria-label="Open the full dark mode screenshot"
+              >
+                <img
+                  src="./assets/prism-dark.png"
+                  alt="The Prism scanner on a narrow screen in dark mode."
+                  width="390"
+                  height="1343"
+                  loading="lazy"
+                />
+              </a>
+              <figcaption>
+                <strong>Dark mode</strong
+                ><span>Mobile scanner <span aria-hidden="true">↗</span></span>
+              </figcaption>
+            </figure>
+            <figure class="gallery-view" data-panel="mobile">
+              <a
+                href="./assets/prism-mobile.png"
+                class="gallery-frame"
+                aria-label="Open the full mobile screenshot"
+              >
+                <img
+                  src="./assets/prism-mobile.png"
+                  alt="The Prism scanner on a narrow screen in light mode."
+                  width="390"
+                  height="1343"
+                  loading="lazy"
+                />
+              </a>
+              <figcaption>
+                <strong>Mobile layout</strong
+                ><span>Light theme <span aria-hidden="true">↗</span></span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section features" aria-labelledby="feature-title">
+        <div class="wrap">
+          <p class="eyebrow">What PhishLens does</p>
+          <h2 id="feature-title">Inspect the signals.</h2>
+          <ul class="feature-grid">
+            <li>
+              <span aria-hidden="true" class="feature-mark blue">↗</span>
+              <h3>Explainable URL detection</h3>
+              <p>Estimate phishing risk from the text of an HTTP or HTTPS address.</p>
+            </li>
+            <li>
+              <span aria-hidden="true" class="feature-mark lilac">≈</span>
+              <h3>Calibrated risk scoring</h3>
+              <p>See a calibrated score from 0 to 100 and the model’s risk category.</p>
+            </li>
+            <li>
+              <span aria-hidden="true" class="feature-mark coral">±</span>
+              <h3>Signed feature explanations</h3>
+              <p>See which signals raised or lowered the URL model’s score.</p>
+            </li>
+            <li>
+              <span aria-hidden="true" class="feature-mark mint">✉</span>
+              <h3>Experimental email analysis</h3>
+              <p>Score English subject and message text using a separate model.</p>
+            </li>
+            <li>
+              <span aria-hidden="true" class="feature-mark mint">≡</span>
+              <h3>Local scan history</h3>
+              <p>Filter or clear URL scan metadata stored in local SQLite.</p>
+            </li>
+            <li>
+              <span aria-hidden="true" class="feature-mark gold">∿</span>
+              <h3>Model Lab</h3>
+              <p>Inspect held-out metrics, calibration, and threshold trade-offs.</p>
+            </li>
+            <li>
+              <span aria-hidden="true" class="feature-mark blue">◎</span>
+              <h3>On-demand Chrome scans</h3>
+              <p>Choose Analyze tab to submit the active tab’s URL to the local API.</p>
+            </li>
+            <li>
+              <span aria-hidden="true" class="feature-mark lilac">◇</span>
+              <h3>Local-first privacy</h3>
+              <p>Run inference offline with trusted local model artifacts.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="method" class="section method dark" aria-labelledby="method-title">
+        <div class="wrap">
+          <div class="section-intro">
+            <div>
+              <p class="eyebrow">How it works</p>
+              <h2 id="method-title">From URL to reasons.</h2>
+            </div>
+            <p>
+              PhishLens reads the address as text. URL analysis never visits, fetches, or resolves
+              the submitted website.
+            </p>
+          </div>
+          <ol class="pipeline" aria-label="URL scoring pipeline">
+            <li>
+              <span class="step-dot"></span>
+              <h3>Input</h3>
+              <p>HTTP(S) URL</p>
+            </li>
+            <li>
+              <span class="step-dot"></span>
+              <h3>Lexical features</h3>
+              <p>Hostname, path, and syntax</p>
+            </li>
+            <li>
+              <span class="step-dot"></span>
+              <h3>ML scoring</h3>
+              <p>Logistic regression</p>
+            </li>
+            <li>
+              <span class="step-dot"></span>
+              <h3>Calibration</h3>
+              <p>Sigmoid probability map</p>
+            </li>
+            <li>
+              <span class="step-dot"></span>
+              <h3>Explainable result</h3>
+              <p>Score, tier, and reasons</p>
+            </li>
+          </ol>
+          <aside class="method-note">
+            <strong>Experimental email model</strong>
+            <p>
+              A separate TF-IDF and logistic regression pipeline examines subject and body text.
+              Sender authentication, attachments, and link destinations are outside its scope.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <section id="research" class="section research" aria-labelledby="research-title">
+        <div class="wrap">
+          <div class="section-intro">
+            <div>
+              <p class="eyebrow">Model performance</p>
+              <h2 id="research-title">Measured on held-out data.</h2>
+            </div>
+            <p>
+              The URL evaluation used <strong>49,828 PhiUSIIL URLs</strong> from a domain-disjoint
+              holdout in the same collection. Performance on other sources and future campaigns
+              remains unmeasured.
+            </p>
+          </div>
+          <h3 class="results-label">URL baseline · logistic regression at raw score &gt; 0.50</h3>
+          <dl class="metrics">
+            <div>
+              <dt>Precision</dt>
+              <dd>98.97<span>%</span></dd>
+            </div>
+            <div>
+              <dt>Recall</dt>
+              <dd>85.74<span>%</span></dd>
+            </div>
+            <div>
+              <dt>F1</dt>
+              <dd>0.9188</dd>
+            </div>
+            <div>
+              <dt>ROC-AUC</dt>
+              <dd>0.9851</dd>
+            </div>
+          </dl>
+          <div class="evaluation">
+            <article class="calibration-note">
+              <h3>URL calibration</h3>
+              <strong>0.04128</strong>
+              <p>
+                Held-out Brier score after sigmoid calibration, down from 0.05219 raw. Lower is
+                better.
+              </p>
+              <a href="https://github.com/sahil15-dev/PhishLens/blob/main/docs/model-card.md"
+                >URL model card <span aria-hidden="true">↗</span></a
+              >
+            </article>
+            <article class="email-note">
+              <h3>Experimental email transfer</h3>
+              <strong>0.6451 <small>F1</small></strong>
+              <p>
+                On a separate synthetic benchmark, down from 0.9994 on the synthetic FERB holdout.
+                Transfer Brier worsened from 0.3542 to 0.4527 after calibration. Real inbox
+                performance remains unmeasured.
+              </p>
+              <a href="https://github.com/sahil15-dev/PhishLens/blob/main/docs/email-model.md"
+                >Email model card <span aria-hidden="true">↗</span></a
+              >
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section architecture" id="architecture" aria-labelledby="architecture-title">
+        <div class="wrap architecture-layout">
+          <div>
+            <p class="eyebrow">Architecture</p>
+            <h2 id="architecture-title">One local API.</h2>
+            <p>
+              The React dashboard and Chrome extension both use FastAPI. Docker Compose runs the web
+              dashboard and backend together on loopback. Chrome runs separately on your device.
+            </p>
+            <a
+              class="text-link"
+              href="https://github.com/sahil15-dev/PhishLens/blob/main/docs/architecture.md"
+              >Architecture notes <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <figure
+            class="system"
+            aria-label="Prism and Chrome connect to loopback FastAPI. FastAPI uses the offline predictors and SQLite history. Docker Compose runs Prism and FastAPI."
+          >
+            <div class="system-row">
+              <div class="system-node web-node">
+                <b>Prism dashboard</b><span>React / TypeScript</span>
+              </div>
+              <div class="system-node chrome-node">
+                <b>Chrome extension</b><span>Manifest V3</span>
+              </div>
+            </div>
+            <span class="system-arrow" aria-hidden="true">↓</span>
+            <div class="system-node api-node"><b>FastAPI backend</b><span>Loopback API</span></div>
+            <span class="system-arrow" aria-hidden="true">↓</span>
+            <div class="system-row">
+              <div class="system-node">
+                <b>Offline predictors</b><span>URL + email models</span>
+              </div>
+              <div class="system-node"><b>SQLite</b><span>Local URL history</span></div>
+            </div>
+            <figcaption>Docker Compose <span>Prism + FastAPI</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section privacy" id="privacy" aria-labelledby="privacy-title">
+        <div class="wrap privacy-layout">
+          <div>
+            <p class="eyebrow">Privacy &amp; security</p>
+            <h2 id="privacy-title">Scans stay local.</h2>
+          </div>
+          <ul>
+            <li>
+              <strong>Offline URL analysis</strong
+              ><span>The predictor works on URL text without contacting the destination.</span>
+            </li>
+            <li>
+              <strong>Explicit browser action</strong
+              ><span
+                >The extension uses active-tab and loopback permissions. It submits a URL only when
+                you choose Analyze tab.</span
+              >
+            </li>
+            <li>
+              <strong>Minimal history</strong
+              ><span
+                >SQLite keeps URL scan metadata and a keyed identifier. Email text and results stay
+                out of history.</span
+              >
+            </li>
+            <li>
+              <strong>Static showcase</strong
+              ><span>This page displays recorded material and works without a public backend.</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="demo" class="section demo dark" aria-labelledby="demo-title">
+        <div class="wrap demo-layout">
+          <div class="demo-copy">
+            <p class="eyebrow">Recorded product demonstration</p>
+            <h2 id="demo-title">See a scan unfold.</h2>
+            <p>
+              Watch Prism submit a sample URL to the local model, show its Suspicious score and
+              contributing signals, and open Model Lab.
+            </p>
+            <button
+              class="button primary"
+              type="button"
+              id="demo-toggle"
+              aria-controls="demo-screen"
+              hidden
+            >
+              Play demo
+            </button>
+            <noscript
+              ><p>
+                <a class="text-link" href="./assets/prism-demo.gif">Open the recorded GIF ↗</a>
+              </p></noscript
+            >
+          </div>
+          <figure class="demo-screen" id="demo-screen">
+            <div class="window-bar">
+              <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span
+              ><span>Recorded demo</span>
+            </div>
+            <div class="demo-media">
+              <img
+                id="demo-media"
+                src="./assets/prism-desktop.png"
+                alt="The Prism URL scanner before a scan."
+                width="1440"
+                height="1054"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>Captured in the running local application.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="closing" aria-labelledby="closing-title">
+        <div class="wrap closing-layout">
+          <div>
+            <h2 id="closing-title">Explore PhishLens.</h2>
+            <p>Read the documentation and run Prism on your own machine.</p>
+          </div>
+          <div class="actions">
+            <a class="button primary" href="https://github.com/sahil15-dev/PhishLens"
+              >Explore on GitHub <span aria-hidden="true">↗</span></a
+            >
+            <a
+              class="button secondary"
+              href="https://github.com/sahil15-dev/PhishLens#clean-checkout-setup"
+              >Run locally <span aria-hidden="true">↗</span></a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <a href="#top" class="brand"
+          ><img src="./assets/prism.svg" width="27" height="27" alt="" />PhishLens</a
+        >
+        <div class="footer-links">
+          <a href="./assets/licenses/Bricolage-Grotesque-OFL.txt">Bricolage Grotesque license</a
+          ><a href="./assets/licenses/Manrope-OFL.txt">Manrope license</a>
+        </div>
+        <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      </div>
+    </footer>
+  </body>
+</html>

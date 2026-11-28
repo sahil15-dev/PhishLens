@@ -147,6 +147,7 @@ docker compose config --quiet
 | `frontend/`, `extension/` | Prism dashboard and unpacked Chrome extension |
 | `docker/`, `compose.yaml` | Local container builds and service configuration |
 | `tests/`, `docs/` | Python regression tests, model cards, and operational documentation |
+| `showcase/` | Static portfolio site with a recorded demo and [local preview instructions](showcase/README.md) |
 
 ## Future evaluation
 
