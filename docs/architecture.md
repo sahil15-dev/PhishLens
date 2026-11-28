@@ -49,4 +49,25 @@ The validation roles are domain-disjoint and the bundle is locked before test sc
 preprocessing and coefficients, and applies the frozen probability map and thresholds.
 Its structured output supports a future FastAPI adapter, and inference runs without DNS or HTTP requests.
 
-The later application roadmap uses a local FastAPI endpoint, a React dashboard with the PhishLens Prism visual design, and a Manifest V3 extension with user-initiated checks. These surfaces will share the offline inference path.
+## Phase 3 local backend
+
+```mermaid
+flowchart LR
+    Browser["Local client"] --> Guard["Loopback and origin checks"]
+    Guard --> Policy["Rate limit and JSON body limit"]
+    Policy --> API["FastAPI routes and Pydantic contracts"]
+    JSON["Phase 2 inference JSON"] --> Predictor["Offline URL predictor"]
+    API --> Predictor
+    API --> Metrics["Validated held-out metrics"]
+    History["SQLite scan metadata"] <--> API
+    Key["Private local HMAC key"] --> History
+    Alembic["Alembic schema revisions"] --> History
+```
+
+The application loads the predictor and metrics at startup. Inference, history, and
+metrics have separate readiness flags. A successful scan stores metadata and a keyed
+fingerprint in a SQLite transaction. History queries never return the predictor's
+feature values or explanations.
+
+The next application phase adds the PhishLens Prism React dashboard against the
+[HTTP API](api.md).

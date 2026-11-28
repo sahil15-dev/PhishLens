@@ -1,6 +1,6 @@
 # PhishLens
 
-PhishLens is an offline URL phishing-risk research project for educational assessment. Phase 1 trains and compares models on domain-disjoint partitions. Phase 2 adds probability calibration, three risk levels, and per-prediction explanations from the fitted model.
+PhishLens is an offline URL phishing-risk research project for educational assessment. Phase 1 trains and compares models on domain-disjoint partitions. Phase 2 adds probability calibration, three risk levels, and per-prediction explanations from the fitted model. Phase 3 serves those predictions through a loopback FastAPI API with private SQLite scan history and held-out metrics.
 
 ## Run locally
 
@@ -27,6 +27,30 @@ Phase 2 adds JSON inference parameters, calibration metrics, and an SVG reliabil
 `ml/artifacts/phase2/`. The calibration command uses the Phase 1 manifest and metrics. For a
 subsequent run, pass a fresh `--output` directory. Use `--phase1` if the Phase 1 files are
 outside the default directory.
+
+## Start the local API
+
+From the repository root with the project environment installed, run the following command.
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 --no-proxy-headers --no-access-log
+```
+
+Open a second PowerShell window for a local health and analysis check.
+
+```powershell
+Invoke-RestMethod http://127.0.0.1:8000/health
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/analyze/url -ContentType 'application/json' -Body '{"url":"https://example.com/"}'
+```
+
+Startup loads the Phase 2 inference JSON and the saved metrics. Run the dataset and model
+commands above on a clean checkout if those artifacts are missing. The health endpoint
+remains available in degraded mode when a capability is unavailable.
+
+On first startup, Alembic initializes the SQLite database and the application creates a private
+HMAC key file under `data/backend/`. Copy `.env.example` to `.env`
+only if you want local overrides. Relative paths use the repository root. See the [API contract](docs/api.md)
+and [security and privacy notes](docs/security.md).
 
 ## Offline inference
 

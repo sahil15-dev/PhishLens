@@ -24,11 +24,13 @@
 - [x] Evaluate the locked model and thresholds on the held-out test. Document calibration and false-positive trade-offs in the [model card](model-card.md).
 - [x] Verify offline inference, artifact handling, calibration, thresholds, and all Phase 1 regression checks.
 
-## Phase 3 after approval
+## Phase 3
 
-Integrate the offline predictor into a local FastAPI service. Define the URL analysis,
-health, and model-metrics endpoints, and test input validation, artifact errors, and
-the absence of network requests during prediction.
+- [x] Serve the existing offline predictor through the local FastAPI URL analysis endpoint.
+- [x] Expose health and held-out metrics with explicit readiness and error responses.
+- [x] Add Alembic-managed SQLite history, HMAC identifiers, filters, pagination, and deletion.
+- [x] Enforce loopback access, origin restrictions, body limits, local rate limiting, and redacted errors.
+- [x] Verify the backend and existing ML regression suite. Document the API and privacy boundaries.
 
 ## Later phases
 
