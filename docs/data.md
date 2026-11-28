@@ -61,3 +61,10 @@ On the held-out test, logistic regression yielded precision **0.9897**, recall *
 | Phishing | 3,261 | 19,602 |
 
 Of the 49,828 held-out URLs, 205 legitimate URLs were flagged and 3,261 phishing URLs were missed. The local metrics JSON records the full precision, validation sanity checks, feature version, package versions, and partition details. The local SVG charts the measured validation F1 and test confusion matrix.
+
+## Phase 2 calibration
+
+Phase 2 uses the same CSV and Phase 1 domain manifest. Its calibration fitting, method
+comparison, and threshold tuning use separate groups within the original validation partition.
+The [model card](model-card.md) records those group counts, validation error analysis, Brier
+scores, reliability plots, and threshold trade-offs.

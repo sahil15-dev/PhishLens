@@ -16,10 +16,21 @@
 - [x] Complete the offline test suite, lint, formatting, and strict type checks.
 - [x] Run the official evaluation and record the measured results.
 
-## Phase 2 · After review
+## Phase 2
 
-Implement per-prediction contributions appropriate to the selected classifier, with tests for fidelity and feature-version compatibility. Use separate held-out calibration data to compare reliability and select risk thresholds without tuning on the Phase 1 test set.
+- [x] Audit the committed baseline and reproduce its metrics and domain manifest from a clean snapshot.
+- [x] Export versioned, JSON-only offline inference with exact signed logistic contributions and evidence-based reasons.
+- [x] Fit calibrators, choose the method, and tune the cutoffs on separate validation groups.
+- [x] Evaluate the locked model and thresholds on the held-out test. Document calibration and false-positive trade-offs in the [model card](model-card.md).
+- [x] Verify offline inference, artifact handling, calibration, thresholds, and all Phase 1 regression checks.
+
+## Phase 3 after approval
+
+Integrate the offline predictor into a local FastAPI service. Define the URL analysis,
+health, and model-metrics endpoints, and test input validation, artifact errors, and
+the absence of network requests during prediction.
 
 ## Later phases
 
-Phase 3 adds the local FastAPI service. Phase 4 builds the Prism React dashboard. Phase 5 validates email as a separate capability. Phase 6 delivers and tests the Chrome extension and packaging.
+Phase 4 builds the Prism React dashboard. Phase 5 validates email as a separate capability.
+Phase 6 delivers and tests the Chrome extension and packaging.
