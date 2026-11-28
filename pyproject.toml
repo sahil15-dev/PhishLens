@@ -1,0 +1,51 @@
+[project]
+name = "phishlens"
+version = "0.1.0"
+description = "Offline URL phishing-risk research pipeline"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "idna==3.10",
+    "joblib==1.5.2",
+    "numpy==2.2.6",
+    "pandas==2.2.3",
+    "scikit-learn==1.7.2",
+    "scipy==1.15.3",
+    "threadpoolctl==3.6.0",
+    "tldextract==5.3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "mypy==1.18.2",
+    "pandas-stubs==2.2.3.250527",
+    "pytest==8.4.2",
+    "ruff==0.14.3",
+]
+
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["ml", "scripts"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers --strict-config"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = ["data", "ml/artifacts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["ml", "scripts", "tests"]
+
+[[tool.mypy.overrides]]
+module = ["sklearn.*", "joblib", "threadpoolctl"]
+ignore_missing_imports = true
