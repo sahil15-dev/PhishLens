@@ -1,0 +1,11 @@
+services:
+  backend:
+    build:
+      secrets: [build_ca]
+  frontend:
+    build:
+      secrets: [build_ca]
+
+secrets:
+  build_ca:
+    file: ${PHISHLENS_BUILD_CA:?Set PHISHLENS_BUILD_CA to a trusted public CA PEM file}

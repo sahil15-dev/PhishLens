@@ -8,6 +8,10 @@ The email model scored **0.9994 F1** on the synthetic FERB holdout and **0.6451 
 
 In Prism, open **Scan ? Email** for text analysis and **Model Lab ? Email** for the recorded results. Email analysis is local and creates no history record. Use the saved email artifacts in `ml/artifacts/email/`. Check existing benchmark files offline with `.\.venv\Scripts\python.exe -m ml.train_email --check-data`. See the [email model card](docs/email-model.md) for dataset provenance, the interrupted DIFrauD acquisition, and reproduction commands.
 
+## Run with Docker
+
+From the repository root, run `docker compose up --build -d` and open [Prism](http://127.0.0.1:8080). The API listens on `http://127.0.0.1:8000`. Both published ports are bound to IPv4 loopback. Compose mounts saved model artifacts read-only and keeps SQLite history and its HMAC key in a named volume. See the [Docker guide](docs/docker.md) for first-time setup, extension integration, TLS-inspecting networks, and shutdown.
+
 ## Run locally
 
 Use Python 3.12. From the repository root in Windows PowerShell, run the following commands.

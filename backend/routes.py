@@ -1,6 +1,8 @@
 """Phase 3 HTTP endpoints."""
 
-from importlib.metadata import version
+import tomllib
+from importlib.metadata import PackageNotFoundError, version
+from pathlib import Path
 from typing import Annotated, cast
 
 from fastapi import APIRouter, Depends, Query, Request
@@ -19,7 +21,12 @@ from backend.schemas import (
 )
 from backend.service import Services
 
-VERSION = version("phishlens")
+try:
+    VERSION = version("phishlens")
+except PackageNotFoundError:
+    # The serving image runs the API sources without installing the training distribution.
+    with (Path(__file__).resolve().parents[1] / "pyproject.toml").open("rb") as metadata:
+        VERSION = str(tomllib.load(metadata)["project"]["version"])
 router = APIRouter(
     responses={
         403: {"model": ErrorResponse},

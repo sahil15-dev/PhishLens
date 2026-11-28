@@ -54,4 +54,4 @@
 
 ## Later phases
 
-Docker, Docker Compose, and final v1.0 verification follow after approval.
+The local [Docker Compose deployment](docker.md) packages the backend and dashboard. Final v1.0 verification and publication are separate milestones.

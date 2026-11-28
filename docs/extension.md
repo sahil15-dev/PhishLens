@@ -22,6 +22,10 @@ Prism scores the active tab’s HTTP or HTTPS address when you select **Analyze 
 
 The API needs the saved Phase 2 URL inference artifact. Keep `PHISHLENS_CORS_ORIGINS` as configured for your web dashboard. Chrome internal pages, local files, and pages whose URL Chrome withholds are unsupported.
 
+## Use with Docker
+
+Start the [Docker Compose stack](docker.md) and build and load this extension on the host. After setting the exact extension origin, run `docker compose up -d` to apply it. The popup uses the same local API on port 8000.
+
 ## Data and permission boundary
 
 Chrome’s `activeTab` permission grants temporary access when you invoke the toolbar action. The popup reads the URL only when you select **Analyze tab**. It does not read page content or keep results after closing. There are no background scripts, content scripts, polling, or extension storage.
