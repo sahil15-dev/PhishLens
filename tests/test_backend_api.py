@@ -22,13 +22,21 @@ def test_health_and_openapi(api_client: TestClient) -> None:
         "status": "ok",
         "version": "0.1.0",
         "model_ready": True,
+        "email_model_ready": False,
         "history_ready": True,
         "metrics_ready": True,
         "model_version": response.json()["model_version"],
     }
     assert response.json()["model_version"].startswith("phiusiil-logistic-")
     schema = api_client.get("/openapi.json").json()
-    assert set(schema["paths"]) == {"/health", "/analyze/url", "/history", "/model/metrics"}
+    assert set(schema["paths"]) == {
+        "/health",
+        "/analyze/url",
+        "/analyze/email",
+        "/history",
+        "/model/metrics",
+        "/model/metrics/email",
+    }
     assert set(schema["paths"]["/history"]) == {"get", "delete"}
     assert "ErrorResponse" in schema["components"]["schemas"]
 

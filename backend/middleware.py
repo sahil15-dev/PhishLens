@@ -135,7 +135,7 @@ class RequestPolicyMiddleware:
                     return
             headers = Headers(scope=scope)
             self._check_length(headers)
-            if scope["method"] == "POST" and scope["path"] == "/analyze/url":
+            if scope["method"] == "POST" and scope["path"] in {"/analyze/url", "/analyze/email"}:
                 self._check_content_type(headers)
                 try:
                     async with asyncio.timeout(self.body_timeout):

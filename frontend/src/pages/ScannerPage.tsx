@@ -14,6 +14,9 @@ import { api } from '../api/client'
 import type { Analysis } from '../api/contracts'
 import { RequestError } from '../components/Feedback'
 import { PrismArt } from '../components/PrismArt'
+import { ScanMode } from '../components/ScanMode'
+import type { Mode } from '../components/ScanMode'
+import { EmailScanner } from './EmailScanner'
 import { RiskResult } from '../components/RiskResult'
 import { validateUrl } from '../urlValidation'
 
@@ -24,6 +27,7 @@ type ScanState =
   | { kind: 'ready'; result: Analysis }
 
 export function ScannerPage() {
+  const [mode, setMode] = useState<Mode>('url')
   const [input, setInput] = useState('')
   const [validation, setValidation] = useState<string>()
   const [state, setState] = useState<ScanState>({ kind: 'empty' })
@@ -55,6 +59,9 @@ export function ScannerPage() {
     }
   }
 
+  const selector = <ScanMode value={mode} change={setMode} id="scan-mode" />
+  if (mode === 'email') return <EmailScanner selector={selector} />
+
   return (
     <div className="page-content scanner-page">
       <section className="scanner-hero" aria-labelledby="scan-title">
@@ -69,6 +76,7 @@ export function ScannerPage() {
             Look at the signals behind a suspicious link. Get a phishing-risk estimate with clear
             reasons for what drove it.
           </p>
+          {selector}
           <form
             className="scanner-form"
             aria-label="Analyze a link"

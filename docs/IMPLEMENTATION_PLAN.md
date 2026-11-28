@@ -39,7 +39,13 @@
 - [x] Explain the offline feature and calibration sequence, privacy model, and evaluation limits.
 - [x] Verify frontend behavior, browser layouts, and backend regressions.
 
+## Phase 5 ? Experimental email analysis
+
+- [x] Add independent text-only email inference and explanations.
+- [x] Integrate email scanning and recorded benchmarks in Prism while preserving URL scanning.
+- [x] Verify the local FERB artifact and privacy behavior. Record the provenance, transfer results, and calibration limitations in the [email model card](email-model.md).
+- [ ] Evaluate against verified, representative real-world email before relying on the model in production.
+
 ## Later phases
 
-Phase 5 validates email analysis as a separate capability after approval.
-Phase 6 delivers and tests the Chrome extension and packaging.
+Phase 6 delivers and tests the Chrome extension and packaging after approval.

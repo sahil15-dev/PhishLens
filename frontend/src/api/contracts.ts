@@ -108,6 +108,36 @@ export const metricsSchema = z.object({
   }),
 })
 
+export const emailAnalysisSchema = analysisSchema.omit({ scan_id: true })
+const emailPoint = operatingPoint.extend({
+  f1: probability,
+  roc_auc: probability,
+  confusion_matrix: z.tuple([z.tuple([count, count]), z.tuple([count, count])]),
+})
+const emailEvaluation = z.object({
+  rows: count,
+  phishing: count,
+  likely_only: emailPoint,
+  suspicious_or_likely: emailPoint,
+  raw: curve,
+  calibrated: curve,
+})
+export const emailMetricsSchema = z.object({
+  schema_version: z.literal(1),
+  model_version: z.string(),
+  evaluated_at: timestamp,
+  classifier: z.literal('TF-IDF logistic regression'),
+  order: z.union([z.literal(1), z.literal(2)]),
+  thresholds: z
+    .object({ warning: probability, likely: probability })
+    .refine(({ warning, likely }) => warning < likely),
+  held_out: emailEvaluation,
+  transfer: emailEvaluation,
+  transfer_templates: count,
+})
+export type EmailAnalysis = z.infer<typeof emailAnalysisSchema>
+export type EmailEvaluation = z.infer<typeof emailEvaluation>
+
 export const errorSchema = z.object({ error: z.object({ code: z.string(), message: z.string() }) })
 
 export type RiskCategory = (typeof riskCategories)[number]

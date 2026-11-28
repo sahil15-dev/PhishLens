@@ -2,6 +2,8 @@ import type { ZodType } from 'zod'
 import {
   analysisSchema,
   deletionSchema,
+  emailAnalysisSchema,
+  emailMetricsSchema,
   errorSchema,
   healthSchema,
   historySchema,
@@ -57,6 +59,10 @@ function httpError(response: Response, payload: unknown): ApiError {
     return new ApiError('The local API is receiving requests too quickly.' + hint, code, status)
   }
   const known: Record<string, string> = {
+    invalid_email: 'Enter a message body with text the model can analyze.',
+    email_model_unavailable:
+      'The offline email model is unavailable. Generate its artifact and restart the API.',
+    email_metrics_unavailable: 'Saved email evaluation metrics are unavailable.',
     invalid_url: 'This URL format isn’t supported. Enter a complete HTTP or HTTPS link.',
     invalid_request: 'The local API rejected these inputs. Check the fields and try again.',
     body_too_large: 'This request exceeds the local API’s size limit.',
@@ -149,6 +155,22 @@ export function createApi(
     },
     clearHistory: (signal?: AbortSignal) =>
       request('/history', deletionSchema, { method: 'DELETE' }, signal),
+    analyzeEmail: (
+      fields: { subject: string; sender?: string; body: string },
+      signal?: AbortSignal,
+    ) =>
+      request(
+        '/analyze/email',
+        emailAnalysisSchema,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(fields),
+        },
+        signal,
+      ),
+    emailMetrics: (signal?: AbortSignal) =>
+      request('/model/metrics/email', emailMetricsSchema, {}, signal),
     metrics: (signal?: AbortSignal) => request('/model/metrics', metricsSchema, {}, signal),
   }
 }

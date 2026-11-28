@@ -5,6 +5,7 @@ from typing import Annotated, cast
 
 from fastapi import APIRouter, Depends, Query, Request
 
+from backend.email_api import EmailReport, EmailRequest, EmailResponse
 from backend.errors import APIError
 from backend.schemas import (
     AnalyzeRequest,
@@ -44,6 +45,7 @@ def health(services: AppServices) -> HealthResponse:
         status="ok" if model_ready and history_ready and metrics_ready else "degraded",
         version=VERSION,
         model_ready=model_ready,
+        email_model_ready=services.email.predictor is not None,
         history_ready=history_ready,
         metrics_ready=metrics_ready,
         model_version=services.predictor.model_version if services.predictor else None,
@@ -63,6 +65,21 @@ def model_metrics(services: AppServices) -> MetricsResponse:
     if services.metrics is None:
         raise APIError(503, "metrics_unavailable", "Held-out metrics are unavailable.")
     return services.metrics
+
+
+@router.post(
+    "/analyze/email",
+    responses={code: {"model": ErrorResponse} for code in (400, 408, 413, 415, 422, 503)},
+)
+def analyze_email(body: EmailRequest, services: AppServices) -> EmailResponse:
+    return services.email.analyze(body)
+
+
+@router.get("/model/metrics/email", responses={503: {"model": ErrorResponse}})
+def email_metrics(services: AppServices) -> EmailReport:
+    if services.email.metrics is None:
+        raise APIError(503, "email_metrics_unavailable", "Saved email metrics are unavailable.")
+    return services.email.metrics
 
 
 @router.get("/history", responses={422: {"model": ErrorResponse}, 503: {"model": ErrorResponse}})

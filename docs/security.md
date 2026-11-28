@@ -10,6 +10,8 @@ URL analysis only parses and scores the submitted text using the offline feature
 
 Application errors return fixed messages. Request bodies, submitted URL strings, and filesystem error details are excluded from application logs and errors. Scan and history responses specify `Cache-Control: no-store`. Local API clients receive explanation text for their own analysis request and can choose whether to retain it.
 
+Email analysis processes the submitted subject and body as text. It drops script and style contents and represents URLs and email addresses in the text with generic markers. It does not fetch remote content or load attachments. Email requests create no history rows or content logs. Sender values are validated and excluded from scoring.
+
 ## Scan storage and key management
 
 On first startup the application runs Alembic migrations against `data/backend/scan_history.sqlite3` and creates a separate `data/backend/url-hmac.key` if it is absent. Both files are under the ignored `data/` directory. The key is 32 random bytes stored as a private local file. Keep the database and key in a directory restricted to the account running PhishLens. On Windows, file access inherits the directory ACL.

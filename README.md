@@ -1,6 +1,12 @@
 # PhishLens
 
-PhishLens is an offline URL phishing-risk research project for educational assessment. Phase 1 trains and compares models on domain-disjoint partitions. Phase 2 adds probability calibration, three risk levels, and per-prediction explanations from the fitted model. Phase 3 serves those predictions through a loopback FastAPI API with private SQLite scan history and held-out metrics. Phase 4 adds the Prism web interface for scanning links, browsing history, and exploring measured model performance.
+PhishLens is an offline URL phishing-risk research project for educational assessment. Phase 1 trains and compares models on domain-disjoint partitions. Phase 2 adds probability calibration, three risk levels, and per-prediction explanations from the fitted model. Phase 3 serves those predictions through a loopback FastAPI API with private SQLite scan history and held-out metrics. Phase 4 adds the Prism web interface for scanning links, browsing history, and exploring measured model performance. Phase 5 adds experimental, text-only email analysis.
+
+## Experimental email analysis
+
+The email model scored **0.9994 F1** on the synthetic FERB holdout and **0.6451 F1** on a separate synthetic transfer benchmark. On the transfer benchmark, calibration worsened Brier score from **0.3542** to **0.4527**. Use this research prototype to inspect model behavior. Its scores and thresholds remain unvalidated for real inboxes.
+
+In Prism, open **Scan ? Email** for text analysis and **Model Lab ? Email** for the recorded results. Email analysis is local and creates no history record. Use the saved email artifacts in `ml/artifacts/email/`. Check existing benchmark files offline with `.\.venv\Scripts\python.exe -m ml.train_email --check-data`. See the [email model card](docs/email-model.md) for dataset provenance, the interrupted DIFrauD acquisition, and reproduction commands.
 
 ## Run locally
 
@@ -43,8 +49,7 @@ Invoke-RestMethod http://127.0.0.1:8000/health
 Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/analyze/url -ContentType 'application/json' -Body '{"url":"https://example.com/"}'
 ```
 
-Startup loads the Phase 2 inference JSON and the saved metrics. Run the dataset and model
-commands above on a clean checkout if those artifacts are missing. The health endpoint
+Startup loads the Phase 2 URL inference JSON and saved metrics, plus the email JSON artifacts when available. Run the URL dataset and model commands above on a clean checkout if the URL artifacts are missing. The health endpoint
 remains available in degraded mode when a capability is unavailable.
 
 On first startup, Alembic initializes the SQLite database and the application creates a private

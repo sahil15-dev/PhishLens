@@ -10,6 +10,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from backend.artifacts import load_metrics
 from backend.config import Settings
+from backend.email_api import EmailService
 from backend.errors import APIError
 from backend.history import HistoryStore, fingerprint, load_hmac_key
 from backend.schemas import AnalyzeResponse, FeatureContribution, HistoryEntry, MetricsResponse
@@ -25,6 +26,7 @@ class Services:
     history: HistoryStore | None
     metrics: MetricsResponse | None
     key: bytes | None
+    email: EmailService
 
     @classmethod
     def start(cls, settings: Settings) -> "Services":
@@ -41,7 +43,8 @@ class Services:
             history = HistoryStore(settings.db_path)
         except (OSError, ValueError, SQLAlchemyError, CommandError):
             logger.warning("Local scan history is unavailable.")
-        return cls(predictor, history, metrics, key)
+        email = EmailService.start(settings.email_model_path, settings.email_metrics_path)
+        return cls(predictor, history, metrics, key, email)
 
     def close(self) -> None:
         if self.history is not None:

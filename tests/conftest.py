@@ -25,6 +25,8 @@ def backend_settings(tmp_path: Path) -> Settings:
         model_path=tmp_path / "inference.json",
         baseline_metrics_path=tmp_path / "metrics.json",
         calibration_metrics_path=tmp_path / "calibration_metrics.json",
+        email_model_path=tmp_path / "email-inference.json",
+        email_metrics_path=tmp_path / "email-metrics.json",
         db_path=tmp_path / "history.sqlite3",
         hmac_key_path=tmp_path / "url-hmac.key",
         cors_origins=(),

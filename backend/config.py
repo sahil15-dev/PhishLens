@@ -8,6 +8,7 @@ from urllib.parse import urlsplit
 from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+from ml.email_model import EMAIL_MODEL_PATH, EMAIL_OUTPUT
 from ml.inference import DEFAULT_BUNDLE
 
 _LOOPBACK_AUTHORITY = re.compile(
@@ -31,6 +32,8 @@ class Settings(BaseSettings):
     model_path: Path = DEFAULT_BUNDLE
     baseline_metrics_path: Path = DEFAULT_BUNDLE.parent.parent / "metrics.json"
     calibration_metrics_path: Path = DEFAULT_BUNDLE.parent / "calibration_metrics.json"
+    email_model_path: Path = EMAIL_MODEL_PATH
+    email_metrics_path: Path = EMAIL_OUTPUT / "metrics.json"
     db_path: Path = Path("data/backend/scan_history.sqlite3")
     hmac_key_path: Path = Path("data/backend/url-hmac.key")
     cors_origins: tuple[str, ...] = ()

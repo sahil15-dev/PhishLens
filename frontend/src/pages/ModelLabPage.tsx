@@ -1,4 +1,8 @@
 import { Activity, FlaskConical, Info, SlidersHorizontal } from 'lucide-react'
+import { useState } from 'react'
+import { ScanMode } from '../components/ScanMode'
+import type { Mode } from '../components/ScanMode'
+import { EmailModelLab } from './EmailModelLab'
 import { api } from '../api/client'
 import type { Metrics } from '../api/contracts'
 import { Loading, RequestError } from '../components/Feedback'
@@ -97,22 +101,29 @@ function Thresholds({ metrics }: { metrics: Metrics }) {
 }
 
 export function ModelLabPage() {
-  const { state, refresh } = useResource(api.metrics)
-  const metrics = state.kind === 'ready' ? state.data : undefined
+  const [mode, setMode] = useState<Mode>('url')
   return (
     <div className="page-content interior-page">
       <header className="interior-heading lab-heading">
         <div>
           <h1>Model Lab</h1>
-          <p>
-            Explore how PhishLens performed on held-out URLs and how the model’s probability
-            estimates were calibrated.
-          </p>
+          <p>Explore measured performance and calibration for the two independent models.</p>
+          <ScanMode value={mode} change={setMode} id="model-mode" />
         </div>
         <div className="lab-emblem" aria-hidden="true">
           <FlaskConical size={39} />
         </div>
       </header>
+      {mode === 'url' ? <URLModelLab /> : <EmailModelLab />}
+    </div>
+  )
+}
+
+function URLModelLab() {
+  const { state, refresh } = useResource(api.metrics)
+  const metrics = state.kind === 'ready' ? state.data : undefined
+  return (
+    <>
       {state.kind === 'loading' && <Loading label="Loading measured model results" />}
       {state.kind === 'error' && <RequestError error={state.error} retry={refresh} />}
       {metrics && (
@@ -201,6 +212,6 @@ export function ModelLabPage() {
           </section>
         </>
       )}
-    </div>
+    </>
   )
 }

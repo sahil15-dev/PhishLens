@@ -13,7 +13,23 @@ const readings = {
     'The URL closely matches patterns the model learned from phishing examples. Verify the destination through a trusted source.',
 }
 
-export function RiskResult({ result }: { result: Analysis }) {
+const emailReadings = {
+  'Low Risk':
+    'The message text has fewer of the patterns the email model associates with phishing. Verify important requests independently.',
+  Suspicious:
+    'Some wording resembles the phishing examples. Verify the request through a separate trusted channel.',
+  'Likely Phishing':
+    'The text closely matches phishing patterns in the email benchmark. Treat the request with caution.',
+}
+
+export function RiskResult({
+  result,
+  kind = 'url',
+}: {
+  result: Omit<Analysis, 'scan_id'>
+  kind?: 'url' | 'email'
+}) {
+  const label = kind === 'email' ? 'Experimental email risk' : 'Calibrated phishing risk'
   const score = result.risk_score.toFixed(1)
   const contributions = result.top_contributing_features ?? []
   const explanations = result.explanations ?? []
@@ -24,7 +40,7 @@ export function RiskResult({ result }: { result: Analysis }) {
         <div
           className="risk-gauge"
           role="img"
-          aria-label={'Calibrated phishing risk ' + score + ' out of 100'}
+          aria-label={label + ' ' + score + ' out of 100'}
           style={{ '--gauge-score': result.risk_score + '%' } as CSSProperties}
         >
           <div aria-hidden="true">
@@ -34,8 +50,8 @@ export function RiskResult({ result }: { result: Analysis }) {
         </div>
         <div className="risk-reading">
           <RiskBadge category={result.risk_category} />
-          <h3>Calibrated phishing risk</h3>
-          <p>{readings[result.risk_category]}</p>
+          <h3>{label}</h3>
+          <p>{(kind === 'email' ? emailReadings : readings)[result.risk_category]}</p>
         </div>
       </div>
       <div className="risk-reasons">

@@ -7,6 +7,8 @@ The base URL is `http://127.0.0.1:8000`. The OpenAPI contract is at `GET /openap
 | `GET /health` | API version, model version, and separate readiness flags for inference, history, and held-out metrics |
 | `POST /analyze/url` | Offline calibrated risk, signed explanations, model version, UTC timestamp, and scan UUID |
 | `GET /model/metrics` | Held-out classification results, available calibration measurements, selected thresholds, and evaluation metadata |
+| `POST /analyze/email` | Experimental text risk, signed explanations, email model version, and UTC timestamp |
+| `GET /model/metrics/email` | Recorded FERB holdout and synthetic transfer results, reliability bins, and email thresholds |
 | `GET /history` | Paginated records, newest first, with optional risk and calendar-date filters |
 | `DELETE /history` | Removes all local scan records and returns `deleted_count` |
 
@@ -40,11 +42,23 @@ The sample below uses the saved Phase 2 model and shows two of its returned reas
 
 The illustrative contribution values are rounded here. The response uses the predictor's full precision. The score is calibrated probability multiplied by 100. The active model uses Low Risk below 17.3, Suspicious from 17.3 to below 85.3, and Likely Phishing from 85.3. See the [model card](model-card.md) for false positives and uncertainty.
 
+## Analyze an email
+
+Send uncompressed JSON with `body` (required, 1 to 12,000 characters), `subject` (optional, up to 300), and `sender` (optional email address, up to 320). The total byte limit also applies.
+
+```json
+{"subject":"Example reminder","body":"Please review your account details."}
+```
+
+The scorer uses the subject and message text. Sender values are excluded from scoring. The result gives the experimental score on a 0 to 100 scale, the risk tier, and signed contributions for categories of wording. Email requests create no history entry and the response omits `scan_id`. Keep the [benchmark limitations](email-model.md) in mind when interpreting scores.
+
 ## Health and metrics
 
 `GET /health` returns HTTP 200 with `status: "ok"` when the predictor, history, and baseline metrics are ready. `status: "degraded"` identifies incomplete readiness, and the individual flags identify unavailable capabilities. Artifacts are loaded at startup. Restart the application to pick up replacement files.
 
 In `GET /model/metrics`, top-level precision, recall, F1, ROC-AUC, and the confusion matrix come from the Phase 1 held-out test at raw score > 0.50. Confusion matrix rows are actual labels and columns are predicted labels, in the returned label order. `calibration.held_out` contains measured Brier scores and reliability bins. `calibration.operating_points` gives precision, recall, false-positive rate, and counts for the two Phase 2 cutoffs. `thresholds` are probabilities on a 0–1 scale. Calibration is `null` when its report is missing or incompatible. An unavailable baseline returns HTTP 503.
+
+`email_model_ready` reports email inference readiness independently of the URL status. Missing email inference or metrics returns HTTP 503 for the corresponding route. The email metrics report provides `held_out`, `transfer`, and `thresholds`. Each evaluation includes the likely and warning operating points, raw and calibrated Brier scores, and reliability bins.
 
 ## History
 

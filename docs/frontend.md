@@ -27,6 +27,7 @@ Open [the local interface](http://127.0.0.1:5173). For an alternate loopback API
 | Screen | Data and interactions |
 | --- | --- |
 | Scan | Submit an HTTP(S) URL explicitly. View a calibrated score, named risk tier, signed reasons, model version, and analysis time. |
+| Email | Switch to Email in Scan to inspect the experimental score and signed wording contributions. In Model Lab, the Email view pairs the FERB holdout with the weaker synthetic transfer results. |
 | History | Browse saved metadata, apply server-side risk and UTC date filters, search identifiers within the current page, and confirm before clearing history. |
 | Model Lab | Inspect the held-out baseline, confusion matrix, calibration reliability bins, risk thresholds, and limitations from the model metrics response. |
 | How it works | Follow the lexical feature, logistic scoring, calibration, and explanation sequence. Read about privacy and scope. |

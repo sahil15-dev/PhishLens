@@ -29,6 +29,7 @@ class HealthResponse(BaseModel):
     status: Literal["ok", "degraded"]
     version: str
     model_ready: bool
+    email_model_ready: bool
     history_ready: bool
     metrics_ready: bool
     model_version: str | None

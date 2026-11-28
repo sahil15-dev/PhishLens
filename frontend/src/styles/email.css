@@ -1,0 +1,82 @@
+.scan-mode {
+  display: inline-flex;
+  gap: 4px;
+  margin: 18px 0 0;
+  padding: 4px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.scan-mode label {
+  cursor: pointer;
+  position: relative;
+}
+.scan-mode input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.scan-mode span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--muted);
+}
+.scan-mode input:checked + span {
+  background: var(--lavender);
+  color: var(--accent-strong);
+}
+.scan-mode input:focus-visible + span {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.scan-mode + .scanner-form {
+  margin-top: 16px;
+}
+.email-hero .prism-art {
+  height: min(100%, 560px);
+  top: 0;
+}
+.email-form {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+  max-width: 608px;
+}
+.email-form label {
+  display: grid;
+  gap: 5px;
+  font-size: 0.83rem;
+  font-weight: 800;
+}
+.email-form :is(input, textarea) {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  padding: 9px 11px;
+  background: var(--base-white);
+  color: var(--ink);
+  font: inherit;
+}
+.email-form textarea {
+  resize: vertical;
+  min-height: 112px;
+}
+.email-form .primary-button {
+  justify-self: start;
+}
+.email-form .privacy-note {
+  margin-top: 0;
+}
+
+@media (max-width: 760px) {
+  .email-hero .prism-art {
+    height: 154px;
+  }
+}
