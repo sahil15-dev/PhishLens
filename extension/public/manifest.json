@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "PhishLens Prism",
+  "description": "Check the active tab for phishing risk with your local PhishLens model.",
+  "version": "0.1.0",
+  "minimum_chrome_version": "120",
+  "permissions": ["activeTab"],
+  "host_permissions": ["http://127.0.0.1/*"],
+  "action": {
+    "default_title": "PhishLens Prism",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/prism-16.png",
+      "32": "icons/prism-32.png",
+      "48": "icons/prism-48.png",
+      "128": "icons/prism-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/prism-16.png",
+    "32": "icons/prism-32.png",
+    "48": "icons/prism-48.png",
+    "128": "icons/prism-128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src http://127.0.0.1:8000; base-uri 'none'; form-action 'none'; object-src 'none';"
+  }
+}

@@ -46,6 +46,12 @@
 - [x] Verify the local FERB artifact and privacy behavior. Record the provenance, transfer results, and calibration limitations in the [email model card](email-model.md).
 - [ ] Evaluate against verified, representative real-world email before relying on the model in production.
 
+## Phase 6 ? Chrome extension
+
+- [x] Build the unpacked Manifest V3 package with a Prism popup.
+- [x] Read the active tab only on explicit action and score locally using the existing URL endpoint.
+- [x] Verify permissions, response handling, accessibility states, and offline behavior. Document [installation and verification](extension.md).
+
 ## Later phases
 
-Phase 6 delivers and tests the Chrome extension and packaging after approval.
+Docker, Docker Compose, and final v1.0 verification follow after approval.

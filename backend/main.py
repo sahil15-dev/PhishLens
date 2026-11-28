@@ -46,14 +46,21 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         body_timeout=options.body_timeout_seconds,
         limiter=RateLimiter(options.rate_limit_requests, options.rate_limit_seconds),
     )
+    cors_origins = options.cors_origins
+    if options.extension_origin:
+        cors_origins += (options.extension_origin,)
     api.add_middleware(
         APICORSMiddleware,
-        allow_origins=options.cors_origins,
+        allow_origins=cors_origins,
         allow_methods=("GET", "POST", "DELETE"),
         allow_headers=("Content-Type",),
         expose_headers=("Retry-After",),
     )
-    api.add_middleware(LocalOnlyMiddleware, allowed_origins=options.cors_origins)
+    api.add_middleware(
+        LocalOnlyMiddleware,
+        allowed_origins=options.cors_origins,
+        extension_origin=options.extension_origin,
+    )
     return api
 
 

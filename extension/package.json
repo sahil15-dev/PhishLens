@@ -1,0 +1,13 @@
+{
+  "name": "phishlens-prism-extension",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "npm run typecheck && node ../frontend/node_modules/vite/bin/vite.js build",
+    "typecheck": "node ../frontend/node_modules/typescript/bin/tsc --noEmit",
+    "lint": "node ../frontend/node_modules/eslint/bin/eslint.js --config ../frontend/eslint.config.js .",
+    "format:check": "node ../frontend/node_modules/prettier/bin/prettier.cjs --config ../frontend/.prettierrc.json --ignore-path ../frontend/.prettierignore --check .",
+    "test": "node --test"
+  }
+}

@@ -21,9 +21,12 @@ logger = logging.getLogger(__name__)
 
 
 class LocalOnlyMiddleware:
-    def __init__(self, app: ASGIApp, allowed_origins: tuple[str, ...]) -> None:
+    def __init__(
+        self, app: ASGIApp, allowed_origins: tuple[str, ...], extension_origin: str | None = None
+    ) -> None:
         self.app = app
         self.allowed_origins = frozenset(allowed_origins)
+        self.extension_origin = extension_origin
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         if scope["type"] != "http":
@@ -43,9 +46,17 @@ class LocalOnlyMiddleware:
             return
 
         same_origin = f"{scope['scheme']}://{hosts[0].lower()}"
-        if len(origins) > 1 or any(
-            origin != same_origin and origin not in self.allowed_origins for origin in origins
-        ):
+        allowed = self.allowed_origins | {same_origin}
+        url_analysis = scope["path"] == "/analyze/url" and (
+            scope["method"] == "POST"
+            or (
+                scope["method"] == "OPTIONS"
+                and headers.get("access-control-request-method") == "POST"
+            )
+        )
+        if self.extension_origin and url_analysis:
+            allowed = allowed | {self.extension_origin}
+        if len(origins) > 1 or any(origin not in allowed for origin in origins):
             response = error_response(
                 403, "origin_not_allowed", "The request origin is not allowed."
             )

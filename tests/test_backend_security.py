@@ -120,6 +120,7 @@ def test_default_origin_policy_and_host_guard(api_client: TestClient) -> None:
         ({"Origin": "http://localhost:5173"}, "origin_not_allowed"),
         ({"Origin": "https://example.org"}, "origin_not_allowed"),
         ({"Origin": "null"}, "origin_not_allowed"),
+        ({"Origin": "chrome-extension://" + "a" * 32}, "origin_not_allowed"),
     ):
         response = api_client.delete("/history", headers=headers)
         assert response.status_code == 403
@@ -168,6 +169,66 @@ def test_cors_allows_only_explicit_browser_origins(backend_settings: Settings) -
         )
         assert bad_method.status_code == 400
         assert bad_method.json()["error"]["code"] == "cors_preflight_rejected"
+
+
+def test_extension_origin_only_allows_url_analysis(backend_settings: Settings) -> None:
+    origin = "chrome-extension://" + "a" * 32
+    settings = backend_settings.model_copy(update={"extension_origin": origin})
+    with TestClient(
+        create_app(settings), base_url="http://localhost", client=("127.0.0.1", 50000)
+    ) as client:
+        headers = {"Origin": origin}
+        preflight = client.options(
+            "/analyze/url",
+            headers={
+                **headers,
+                "Access-Control-Request-Method": "POST",
+                "Access-Control-Request-Headers": "content-type",
+            },
+        )
+        assert preflight.status_code == 200
+        assert preflight.headers["Access-Control-Allow-Origin"] == origin
+        allowed = client.post(
+            "/analyze/url", headers=headers, json={"url": "https://example.test/"}
+        )
+        assert allowed.status_code == 200
+        assert allowed.headers["Access-Control-Allow-Origin"] == origin
+        denied = (
+            client.get("/history", headers=headers),
+            client.delete("/history", headers=headers),
+            client.post("/analyze/email", headers=headers, json={"body": "Review this message."}),
+            client.options(
+                "/analyze/url",
+                headers={**headers, "Access-Control-Request-Method": "DELETE"},
+            ),
+            client.post(
+                "/analyze/url",
+                headers={"Origin": "chrome-extension://" + "b" * 32},
+                json={"url": "https://example.test/"},
+            ),
+        )
+        for response in denied:
+            assert response.status_code == 403
+            assert response.json()["error"]["code"] == "origin_not_allowed"
+            assert "Access-Control-Allow-Origin" not in response.headers
+
+
+@pytest.mark.parametrize(
+    "origin",
+    [
+        "*",
+        "chrome-extension://*",
+        "chrome-extension://" + "a" * 31,
+        "chrome-extension://" + "q" * 32,
+        "chrome-extension://" + "a" * 32 + "/",
+        "chrome-extension://" + "a" * 32 + ":8000",
+        "chrome-extension://" + "a" * 32 + "?x=1",
+        "https://" + "a" * 32,
+    ],
+)
+def test_extension_settings_require_exact_chrome_origin(origin: str) -> None:
+    with pytest.raises(ValueError, match="32-character Chrome ID"):
+        Settings(_env_file=None, extension_origin=origin)  # type: ignore[call-arg]
 
 
 @pytest.mark.parametrize("origin", ["*", "https://example.org", "http://localhost:5173/"])

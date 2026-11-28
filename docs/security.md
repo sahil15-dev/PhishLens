@@ -4,6 +4,8 @@
 
 The local startup command binds to `127.0.0.1` and disables proxy headers and access logging. The application verifies the peer address and request Host are loopback. It accepts same-origin browser requests and optionally configured, exact HTTP(S) loopback origins. Cross-origin access is disabled by default. An approved development origin can read and clear history, so allow only origins you control.
 
+Set `PHISHLENS_EXTENSION_ORIGIN` to the exact installed Chrome extension origin to allow requests bearing that origin only on `POST /analyze/url` and its CORS preflight. Leave it unset if you use the web dashboard only. See the [extension?s permission and data boundary](extension.md#data-and-permission-boundary).
+
 The API is a single-user local service. Any local process can access it. Keep it on loopback. Public exposure requires authentication, authorization, and secure deployment. A public reverse proxy would remove the intended local boundary.
 
 URL analysis only parses and scores the submitted text using the offline feature extractor and JSON model. It performs no DNS lookup, URL fetch, or browser navigation. The server accepts uncompressed JSON, checks declared and actual body size, and times out body reads. The default 60-request limit is shared per process over a 60-second window. Health checks and CORS preflights are exempt. The limit resets on restart and is shared by clients of that process.

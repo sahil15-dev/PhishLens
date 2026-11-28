@@ -79,6 +79,10 @@ Open [Prism](http://127.0.0.1:5173). See the [frontend guide](docs/frontend.md) 
 
 [Mobile layout](docs/screenshots/prism-mobile.png) | [Real scan result](docs/screenshots/prism-analysis.png) | [Model Lab](docs/screenshots/prism-model-lab.png)
 
+## Install the Chrome extension
+
+PhishLens Prism can scan the active tab?s URL on demand in desktop Chrome. The extension uses the same local URL model as Prism. Follow the [build and installation guide](docs/extension.md) to load the unpacked package and authorize its exact Chrome origin.
+
 ## Offline inference
 
 ```python
