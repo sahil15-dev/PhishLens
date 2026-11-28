@@ -3,7 +3,7 @@ import type { Analysis, HistoryEntry, Metrics } from '../api/contracts'
 
 export const health = {
   status: 'ok',
-  version: '0.1.0',
+  version: '1.0.0',
   model_ready: true,
   history_ready: true,
   metrics_ready: true,

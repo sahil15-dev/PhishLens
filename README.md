@@ -119,7 +119,7 @@ The API scores text locally without fetching submitted sites or resolving their 
 
 ## Tests
 
-The test suites use fixtures and run without external datasets or trained artifacts. Install dependencies as described above.
+The test suites use fixtures and run without external datasets or trained artifacts. GitHub Actions runs the checks on pushes to `main` and pull requests targeting it. For local verification, install the dependencies as described above. [CI workflow](.github/workflows/ci.yml)
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest

@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Python
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install project and test dependencies
+        run: |
+          python -m pip install --upgrade pip==26.2.0
+          python -m pip install -e '.[dev]'
+      - name: Check dependencies and source
+        run: |
+          python -m pip check
+          python -m ruff check .
+          python -m ruff format --check .
+          python -m mypy
+      - name: Run Python tests
+        run: python -m pytest
+
+  web:
+    name: Prism and Chrome extension
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '^24.15.0'
+      - name: Install locked frontend dependencies
+        run: npm --prefix frontend ci
+      - name: Verify Prism
+        run: |
+          npm --prefix frontend test
+          npm --prefix frontend run lint
+          npm --prefix frontend run format:check
+          npm --prefix frontend run typecheck
+          npm --prefix frontend run build
+      - name: Verify the Chrome extension
+        run: |
+          npm --prefix extension test
+          npm --prefix extension run lint
+          npm --prefix extension run format:check
+          npm --prefix extension run typecheck
+          npm --prefix extension run build
+
+  compose:
+    name: Docker Compose configuration
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate Compose
+        run: docker compose config --quiet

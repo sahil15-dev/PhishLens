@@ -21,4 +21,4 @@ The [demo](screenshots/prism-demo.gif) uses frames captured from a real local Ch
 
 Select a source-code license before describing the project as open source. MIT is a permissive option if the copyright holder wants to permit reuse. The dataset and font notices continue to apply to those materials. The repository currently has no top-level source license.
 
-Approve the first push separately. Before tagging or publishing v1.0, decide whether to align the existing `0.1.0` package and extension versions with that tag. Preserve the approved data and artifact distribution boundaries.
+The Python package, Prism dashboard package, and Chrome extension declare version `1.0.0`. The first push, v1.0 tag, and release each require approval. Preserve the approved data and artifact distribution boundaries.

@@ -20,7 +20,7 @@ def test_health_and_openapi(api_client: TestClient) -> None:
     assert response.status_code == 200
     assert response.json() == {
         "status": "ok",
-        "version": "0.1.0",
+        "version": "1.0.0",
         "model_ready": True,
         "email_model_ready": False,
         "history_ready": True,
